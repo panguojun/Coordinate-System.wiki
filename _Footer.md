@@ -8,11 +8,11 @@ The concept of coordinate systems and operable coordinates is inspired by the us
  - **Measuring**: We use a ruler to measure the length of a physical object. This concept can be extended to measure various physical quantities.
 
 In a one - dimensional scenario, the conversion between ruler - measured values and a universal unit involves multiplication or division.
- - When converting a measured value \(v\) on a ruler with a certain unit (e.g., centimeters) to a universal unit:
-**\[v_0 = v\times cm\]**
-where \(v\) is the value read from the ruler, and \(v_0\) is the length in the universal unit.
+ - When converting a measured value $v$ on a ruler with a certain unit (e.g., centimeters) to a universal unit:
+`v₀ = v × cm`
+where $v$ is the value read from the ruler, and $v₀$ is the length in the universal unit.
  - When measuring a physical entity's length:
-**\[v = v_0/cm\]**
+`v = v₀/cm`
 In multi - dimensional spaces, the multi - dimensional “ruler” is equivalent to a coordinate system.
 
 ## 3. Design
@@ -20,79 +20,79 @@ In multi - dimensional spaces, the multi - dimensional “ruler” is equivalent
 In three - dimensional space, the “coord” structure in C++ is composed of the following parts:
  - **Origin (`o`)**: It serves as the starting point of the coordinate system. All positions within this coordinate system are measured relative to this origin.
  - **Unit Basis Vectors (`ux`, `uy`, `uz`)**: These unit - length vectors determine the directions of the coordinate axes. Each vector points along a specific axis and is used to define the direction of a particular dimension in the coordinate system.
- - **Scaling Component (`s`)**: This component allows us to scale the distances measured along each axis. For instance, if \(s.x = 2\), the distances along the \(x\) - axis (represented by `ux`) will be twice as long as the default.
+ - **Scaling Component (`s`)**: This component allows us to scale the distances measured along each axis. For instance, if $s.x = 2$, the distances along the $x$ - axis (represented by `ux`) will be twice as long as the default.
 
 There are different ways to construct a “coord” object:
  - **By Specifying Axes**:
-    - `coord(vec3 ux, vec3 uy, vec3 uz)`: This creates a coordinate system with the specified \(x\), \(y\), and \(z\) axes.
+    - `coord(vec3 ux, vec3 uy, vec3 uz)`: This creates a coordinate system with the specified $x$, $y$, and $z$ axes.
     - `coord(vec3 ux, vec3 uy)`: It can be used when the third axis can be deduced or set to a default value.
- - **By Euler Angles**: `coord(float pitch, float yaw, float roll)` defines the orientation of the coordinate system using Euler angles. Pitch represents the rotation around the \(y\) - axis, yaw around the \(z\) - axis, and roll around the \(x\) - axis. After creating the object in this way, the origin and scaling can be set as required.
+ - **By Euler Angles**: `coord(float pitch, float yaw, float roll)` defines the orientation of the coordinate system using Euler angles. Pitch represents the rotation around the $y$ - axis, yaw around the $z$ - axis, and roll around the $x$ - axis. After creating the object in this way, the origin and scaling can be set as required.
 
 ### 3.2 Operations
  - **Multiplication**:
-    - It is used to transform a vector from a local coordinate system to a parent coordinate system and to merge coordinate systems. For example, if \(V_1\) is defined in \(C_1\) and \(V_0\) is in \(C_0\):
-**\[V_0 = V_1\times C_1\]**
+    - It is used to transform a vector from a local coordinate system to a parent coordinate system and to merge coordinate systems. For example, if $V_1$ is defined in $C_1$ and $V_0$ is in $C_0$:
+`V₀ = V₁ × C₁`
     - The multiplication of vectors and coordinate systems is non - commutative, meaning:
-**\[V\times C\neq C\times V\]**
+`V × C ≠ C × V`
     - The multiplication of two vectors in the context of coordinate systems is defined as:
-**\[V_1\times V_2 = ONE\times C_1\times ONE\times C_2 = ONE\times C_1\times C_2\]**
-where \(ONE\) is the unity vector, and it has the properties \(V\times ONE = V\) and \(C\times ONE = C\).
+`V₁ × V₂ = ONE × C₁ × ONE × C₂ = ONE × C₁ × C₂`
+where $ONE$ is the unity vector, and it has the properties $V × ONE = V$ and $C × ONE = C$.
  - **Division**:
-    - It is used to project a vector from a parent coordinate system to a local coordinate system. For example, if \(V_0\) is in \(C_0\) and \(V_1\) is in \(C_1\):
-**\[V_1 = V_0/C_1\]**
+    - It is used to project a vector from a parent coordinate system to a local coordinate system. For example, if $V_0$ is in $C_0$ and $V_1$ is in $C_1$:
+`V₁ = V₀/C₁`
     - Due to the non - commutativity of multiplication, there are two types of division. Right division (`/`) is the regular operation, and left division (`\`) is defined as:
-**\[C_1\backslash C_2 = 1/C_1\times C_2\]**
-It is recommended to use the right - hand - side form (\(1/C_1\times C_2\)) to avoid confusion in calculations.
+`C₁\C₂ = 1/C₁ × C₂`
+It is recommended to use the right - hand - side form (`1/C₁ × C₂`) to avoid confusion in calculations.
  - **Addition and Subtraction**:
-    - When calculating the difference between two vectors \(\Delta V = V_1 - V_2\), if \(V_1 = V\times C_1\) and \(V_2 = V\times C_2\):
-**\[ \Delta V = V\times(C_1 - C_2)\]**
+    - When calculating the difference between two vectors $\Delta V = V_1 - V_2$, if $V_1 = V × C_1$ and $V_2 = V × C_2$:
+`ΔV = V × (C₁ - C₂)`
     - Similarly, for addition:
-**\[V_1 + V_2 = V\times(C_1 + C_2)\]**
+`V₁ + V₂ = V × (C₁ + C₂)`
     - For operations involving different - type objects, the operation structure follows the object on the left - hand side of the operator.
 
 ### 3.3 Application Scenarios
  - **Coordinate System Conversion**:
-    - To convert a vector \(V_w\) from world space to a local coordinate system \(C\):
-**\[V_L = V_w/C\]**
+    - To convert a vector $V_w$ from world space to a local coordinate system $C$:
+`Vₗ = V_w/C`
     - To convert from a local to a world coordinate system:
-**\[V_W = V_L\times C\]**
- - **Multiple Node Hierarchy**: In a hierarchical structure (such as a scene graph in computer graphics), if \(V_5\) is defined in the coordinate system of node 5 and we want to obtain the vector in the parent node at the level of node 2:
-**\[V_2 = V_5\times C_5\times C_4\times C_3\]**
-To get back from \(V_2\) to \(V_5\):
-**\[V_5 = V_2/C_3/C_4/C_5\]**
+`V_W = Vₗ × C`
+ - **Multiple Node Hierarchy**: In a hierarchical structure (such as a scene graph in computer graphics), if $V_5$ is defined in the coordinate system of node 5 and we want to obtain the vector in the parent node at the level of node 2:
+`V₂ = V₅ × C₅ × C₄ × C₃`
+To get back from $V_2$ to $V_5$:
+`V₅ = V₂/C₃/C₄/C₅`
 
 ## 4. Advanced Application Scenarios
 ### 4.1 Coordinate System Differentiation
 A differential coordinate system simplifies the understanding and performance of differentiation operations in space.
  - **Gradient**:
-**\[\nabla f = U\times df\times C_u/(I_c\times dxyz)\]**
-where \(U\) represents the principal direction of change, \(df\) is the amount of change, \(C_u\) is the local coordinate system, \(dxyz\) is a vector element in the world coordinate system, and \(I_c\) is the default world coordinate system. The product \(I_c\times dxyz\) forms a differential coordinate system. To simplify numerical calculations, a small scaling factor `eps` is set for the global coordinate system, which allows for approximating operations as linear and ignoring higher - order terms.
+`∇f = U × df × C_u/(I_c × dxyz)`
+where $U$ represents the principal direction of change, $df$ is the amount of change, $C_u$ is the local coordinate system, $dxyz$ is a vector element in the world coordinate system, and $I_c$ is the default world coordinate system. The product $I_c × dxyz$ forms a differential coordinate system. To simplify numerical calculations, a small scaling factor `eps` is set for the global coordinate system, which allows for approximating operations as linear and ignoring higher - order terms.
  - **Divergence**:
-**\[\nabla\cdot F = dF/(I_c\times dxyz)\cdot I_c\]**
+`∇·F = dF/(I_c × dxyz)·I_c`
  - **Curl**:
-**\[\nabla\times F = dF/(I_c\times dxyz)\times I_c\]**
-The dot product (\(\cdot\)) and cross - product (\(\times\)) operations are defined between vectors and coordinate systems for these calculations.
+`∇×F = dF/(I_c × dxyz)×I_c`
+The dot product (`·`) and cross - product (`×`) operations are defined between vectors and coordinate systems for these calculations.
 
 ### 4.2 Applications in Differential Geometry
- - **Vector Movement**: In a curved space, if \(V_1\) and \(V_2\) are vectors at two adjacent points with coordinate systems \(C_1\) and \(C_2\) respectively:
-**\[V_2 = V_1\times C_1/C_2\]**
+ - **Vector Movement**: In a curved space, if $V_1$ and $V_2$ are vectors at two adjacent points with coordinate systems $C_1$ and $C_2$ respectively:
+`V₂ = V₁ × C₁/C₂` 可以写成 `V₂ = V₁ × (C₁/C₂)` （为了更清晰展示运算优先级）
  - **Exponential Operation of Coordinate Systems**: When a coordinate system moves along the arc of a differential space, rotation is usually involved. A coordinate system can be represented as:
-**\[C = e^{\Lambda}(n)\]**
-where \(n = axis\times angle\). Using the Taylor series expansion, we can approximate it as:
-**\[e^{\Lambda}(n)\approx1+(n)-...=\cos(angle)+\sin(angle)\times axis\]**
+`C = e^Λ(n)`
+where $n = axis × angle$. Using the Taylor series expansion, we can approximate it as:
+`e^Λ(n) ≈ 1 + (n)-... = cos(angle) + sin(angle)×axis`
 This approximation helps in calculating the derivative of rotation during translation.
 
 ## 5. Curvature Calculation
-The coordinate system object can convert vectors between natural and curved coordinate systems. In a surface space, when translating a vector along two perpendicular directions (\(u\) and \(v\)), the curvature can be calculated. In the \(u - v\) coordinate system, the Riemann curvature tensor's coordinate - equivalent representation is:
-**\[G_{uv}=G_u\times G_v - G_v\times G_u - G_{[u, v]}\]**
-where \(G_u = C_u/C_0 - 1\), \(G_v = C_v/C_0 - 1\), and \(G_{[u, v]} = G_u\times W_u+G_v\times W_v\) (\(W = [u, v]\) is the connection vector).
+The coordinate system object can convert vectors between natural and curved coordinate systems. In a surface space, when translating a vector along two perpendicular directions ($u$ and $v$), the curvature can be calculated. In the $u - v$ coordinate system, the Riemann curvature tensor's coordinate - equivalent representation is:
+`G_uv = G_u × G_v - G_v × G_u - G_[u, v]`
+where $G_u = C_u/C_0 - 1$, $G_v = C_v/C_0 - 1$, and $G_{[u, v]} = G_u × W_u + G_v × W_v$ ($W = [u, v]$ is the connection vector).
 
 ## 6. Combination with Lie Groups, Lie Algebras
- - **Lie Groups**: A Lie group has both continuous and group - like properties. The rotation matrix and our coordinate system \(C\) can be considered elements of a Lie group. In a Lie group, multiplication represents transformations between elements. For our coordinate systems, the multiplication operation is similar to matrix multiplication, and the identity element \(I\) represents the identity transformation. Thus, \(C\in\{1,(*)\}\), where \((*)\) is the multiplication operation for coordinate systems.
- - **Lie Algebras**: Lie algebras help define operations in a more abstract and concise manner. The cross - product of two vectors \(v_1\) and \(v_2\) in terms of coordinate systems is:
-**\[v_1\times v_2 = ONE\times(C_1\times C_2)\]**
+ - **Lie Groups**: A Lie group has both continuous and group - like properties. The rotation matrix and our coordinate system $C$ can be considered elements of a Lie group. In a Lie group, multiplication represents transformations between elements. For our coordinate systems, the multiplication operation is similar to matrix multiplication, and the identity element $I$ represents the identity transformation. Thus, $C\in\{1,(*)\}$, where $(*)$ is the multiplication operation for coordinate systems.
+ - **Lie Algebras**: Lie algebras help define operations in a more abstract and concise manner. The cross - product of two vectors $v_1$ and $v_2$ in terms of coordinate systems is:
+`v₁ × v₂ = ONE × (C₁ × C₂)`
 The cross - product operation between coordinate systems is defined using Lie algebra brackets:
-**\[[C_1, C_2]=C_1\times C_2 - C_2\times C_1\]**
+`[C₁, C₂] = C₁ × C₂ - C₂ × C₁`
 
 ## 7. Code Implementation
 Here is a partial C++ code implementation for basic operations on vectors and coordinate systems:
