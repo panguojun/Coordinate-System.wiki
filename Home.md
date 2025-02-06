@@ -64,7 +64,7 @@ To get back from $V_2$ to $V_5$:
 ## 4. Advanced Application Scenarios
 ### 4.1 Coordinate System Differentiation
 A differential coordinate system simplifies the understanding and performance of differentiation operations in space.
- - ****:
+ - **Gradient**:
 `∇f = U × df × C_u/(I_c × dxyz)`
 where $U$ represents the principal direction of change, $df$ is the amount of change, $C_u$ is the local coordinate system, $dxyz$ is a vector element in the world coordinate system, and $I_c$ is the default world coordinate system. The product $I_c × dxyz$ forms a differential coordinate system. To simplify numerical calculations, a small scaling factor `eps` is set for the global coordinate system, which allows for approximating operations as linear and ignoring higher - order terms.
  - **Divergence**:
