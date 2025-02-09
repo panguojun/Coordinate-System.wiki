@@ -35,5 +35,3 @@ Then, $\Delta V$ is obtained by multiplying $V_1$ with $G_{12}$, that is, $\Delt
 Here, $C_1$ and $C_2$ are two adjacent coordinate systems, $I$ is the identity coordinate system, and $V_{12}$ represents the differential change between the two coordinate systems $C_1$ and $C_2$.
 
 By choosing an appropriate differential coordinate system, such as setting $C_{\Delta} = 1$, we can further simplify the expression for vector differentiation, making the calculation more efficient and intuitive.
-
-In this way, users can easily click the link to jump to the detailed introduction page about the gradient when browsing the documents.
