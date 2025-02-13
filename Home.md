@@ -1,4 +1,4 @@
-# Computable Coordinate Systems Wiki
+# Computable Coordinate Systems
 ## 1. Introduction
 Coordinate systems play a crucial role in multiple fields like mathematics, physics, and computer graphics. However, traditional matrix and tensor operations for coordinate system transformations have their drawbacks. Matrices, not designed specifically for this purpose, lead to redundant calculations and are inconvenient to use. Tensors, on the other hand, are highly abstract, making them difficult to master and apply numerically. This project simplifies these operations by introducing the “coord” object.
 
