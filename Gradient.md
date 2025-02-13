@@ -10,11 +10,11 @@ The direction of the gradient vector shows the direction in which the function v
 
 For instance, in topography, when we consider the terrain height as a function of geographical location (expressed in two - dimensional coordinates), the gradient vector points towards the direction of the steepest upward slope, and the magnitude of the gradient measures how steep this upward slope is.
 
-### Gradient Implementation in the Paper
+### Gradient Implementation
 
-In the coordinate system presented in the paper, the calculation of the gradient is closely tied to the coordinate system.
+In coordinate systems, the calculation of the gradient is closely tied to the coordinate system.
 
-The formula for calculating the gradient given in the paper is: $\nabla f = \frac{U \times df \times C_u}{I_c \times dxyz}$.
+The formula for calculating the gradient is: $\nabla f = \frac{U \times df \times C_u}{I_c \times dxyz}$.
 
 Let's break down what each term means:
 
