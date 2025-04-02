@@ -188,15 +188,3 @@ Contributions to enhance the system are welcome:
 ## License
 
 [MIT License](LICENSE)
-
----
-
-This wiki page provides:
-1. Clear introduction and motivation
-2. Mathematical foundation
-3. Practical usage examples
-4. API documentation
-5. Advanced physics applications
-6. Contribution guidelines
-
-You can add this as a `.md` file in your GitHub wiki. The examples demonstrate both basic usage and advanced relativistic effects, showing the system's capabilities while remaining accessible to new users. Would you like me to expand any particular section or add more specific examples?
