@@ -29,7 +29,7 @@ Where:
 
 Include the header in your project:
 ```cpp
-#include "lorentz_coord.h"
+#include "lorentz_coord.hpp"
 ```
 
 ## Basic Usage
