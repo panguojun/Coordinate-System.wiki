@@ -1,5 +1,3 @@
-# **Calculating Connections Using Coordinate Objects (`coord`)**
-
 ## **1. Introduction**
 In differential geometry and physics, **connections** are fundamental tools for describing how vector fields are "parallel transported" in curved spaces. Traditional approaches rely on abstract Christoffel symbols and tensor operations, whereas this article introduces an intuitive computational method based on **coordinate objects (`coord`)**, which is well-suited for computer implementations (e.g., robotics, computer graphics).
 
