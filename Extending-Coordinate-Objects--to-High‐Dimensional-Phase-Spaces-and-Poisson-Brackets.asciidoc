@@ -111,12 +111,3 @@ Key advantages of this approach:
 3. **Broad applicability** across classical/quantum systems
 
 The core idea is representing physics through **programmable geometric operations**, making advanced concepts more accessible for computational implementation.
-
----
-
-This version:
-- Uses proper Markdown formatting for GitHub Wiki
-- Maintains all technical content
-- Improves readability with consistent headers and code blocks
-- Preserves the comparison table and key examples
-- Uses proper mathematical notation where possible
