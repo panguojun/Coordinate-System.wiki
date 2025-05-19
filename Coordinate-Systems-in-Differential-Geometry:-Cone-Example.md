@@ -1,25 +1,23 @@
-This article demonstrates how coordinate systems are used in differential geometry calculations, specifically for computing connections (Christoffel symbols) on a cone surface.
+## 1. Introduction
+Differential geometry forms the mathematical foundation for modern geometric computing. The core challenge lies in efficiently computing connection coefficients and curvature quantities from discrete coordinate representations. Our cone example demonstrates:
 
-## Introduction
+- Coordinate frame construction
+- Metric tensor computation
+- Connection form calculation
+- Curvature verification
 
-The example code shows how to:
-1. Define local coordinate frames on a cone
-2. Calculate metric tensors
-3. Compute Christoffel symbols
-4. Verify curvature properties
-
-## Cone Geometry Setup
-
-Key parameters:
+## 2. Geometric Setup
+### 2.1 Cone Parameters
 ```cpp
 const real r = 1.0;             // Base radius
 const real theta_deg = 60.0;    // Half-angle (degrees)
 const real theta = theta_deg * PI / 180.0;
+const real cot_theta = cot(theta);
+const real csc_theta = 1.0/sin(theta);
 ```
 
-## Coordinate Frame Definitions
-
-### Natural Cone Coordinates
+### 2.2 Coordinate Frames
+#### Natural Cone Coordinates:
 ```cpp
 crd3 calc_c(real phi_deg, real r = 1.0) {
     real phi = phi_deg * PI / 180.0;
@@ -29,7 +27,7 @@ crd3 calc_c(real phi_deg, real r = 1.0) {
 }
 ```
 
-### Cylindrical Comparison Coordinates
+#### Reference Cylindrical Coordinates:
 ```cpp
 crd3 calc_C(real phi_deg, real r = 1.0) {
     real phi = phi_deg * PI / 180.0;
@@ -41,56 +39,98 @@ crd3 calc_C(real phi_deg, real r = 1.0) {
 }
 ```
 
-## Metric Tensor Calculation
+## 3. Core Algorithms
+### 3.1 Connection Calculation
+The fundamental operation computes the affine connection between frames:
 
-The metric tensor components are:
-```
-g_rr = csc²θ
-g_φφ = r²
-g_rφ = 0
-```
+```cpp
+// Finite difference step
+real d_phi = 1.0; // 1 degree
+real ds = r * (d_phi * PI / 180.0); // Arc length
 
-With inverse metric:
-```
-g^rr = sin²θ
-g^φφ = 1/r²
-g^rφ = 0
-```
+// Frame calculations
+crd3 c1 = calc_c(phi_deg);
+crd3 c2 = calc_c(phi_deg + d_phi);
+crd3 C1 = calc_C(phi_deg);
+crd3 C2 = calc_C(phi_deg + d_phi);
 
-## Christoffel Symbols Calculation
-
-The non-zero Christoffel symbols for the cone:
-```
-Γ^r_φφ = -r sin²θ
-Γ^φ_rφ = Γ^φ_φr = 1/r
+// Core connection computation
+crd3 G = (c2 / c1 / C2 - C1.reversed()) / ds;
 ```
 
-## Curvature Verification
-
-The curvature tensor component:
+#### Mathematical Interpretation:
+This implements Cartan's structure equation in discrete form:
 ```
-R^r_{φrφ} = -sin²θ ≠ 0
+ω ≈ (FrameChange - Identity)/ds
 ```
-This confirms the cone has intrinsic curvature (not developable without distortion).
+Where:
+- `ω` is the connection 1-form
+- `FrameChange = c2/c1/C2` captures relative frame evolution
+- `ds` provides proper normalization
 
-## Implementation Notes
+### 3.2 Metric Tensor Computation
+```cpp
+vec3 metric = c1.metric();
+```
+Yields the metric tensor components:
+```
+g_ij = [ csc²θ   0  ]
+       [   0     r² ]
+```
 
-1. The code compares two coordinate systems:
-   - Natural cone coordinates (`calc_c`)
-   - Cylindrical coordinates (`calc_C`)
+### 3.3 Christoffel Symbol Extraction
+From the connection matrix `G`:
+- `G[0][1]` → Γᵩ_rᵩ = 1/r
+- `G[1][0]` → Γʳ_ᵩᵩ = -r sin²θ
 
-2. Key operations:
-   - Frame field calculations
-   - Metric tensor computation
-   - Finite difference approximations for derivatives
-   - Christoffel symbol calculations
+## 4. Theoretical Verification
+### 4.1 Expected Quantities
+For a cone with half-angle θ:
+```
+Γʳ_ᵩᵩ = -r sin²θ
+Γᵩ_rᵩ = Γᵩ_ᵩr = 1/r
+```
 
-3. The example demonstrates how coordinate systems encode geometric information through their transformation properties and derivatives.
+### 4.2 Curvature Calculation
+The non-zero Riemann curvature component:
+```
+Rʳ_ᵩrᵩ = -sin²θ
+```
+This confirms intrinsic curvature exists (non-developable surface).
 
-## Practical Applications
+## 5. Implementation Details
+### 5.1 Numerical Verification
+```cpp
+vec3 MetricG = G.metric();
+PRINTV3(MetricG); // Verify tensor properties
+PRINTV(MetricG.y / MetricG.z); // Check anisotropy ratio
+```
+## 6. Conclusion
+The cone example demonstrates how coordinate frame operations provide an efficient computational pathway to differential geometric quantities. Key advantages include:
 
-This methodology is fundamental for:
-- Surface modeling in CAD systems
-- General relativity computations
-- Material stress analysis on curved surfaces
-- Computer graphics rendering of curved objects
+- Direct implementation of geometric intuition
+- Numerically stable frame operations
+- Clear correspondence to theoretical constructs
+- Extensible to arbitrary surfaces
+
+## Appendix: Mathematical Foundations
+### A.1 Moving Frames
+The method implements the moving frame approach of Élie Cartan:
+```
+deᵢ = ωᵢʲ eⱼ
+```
+Where the connection 1-form ωᵢʲ contains the Christoffel symbols.
+
+### A.2 Structure Equations
+The first structure equation:
+```
+dθᵏ + ωᵏₗ ∧ θˡ = Tᵏ
+```
+For torsion-free (Levi-Civita) connection, Tᵏ = 0.
+
+### A.3 Curvature from Connection
+The second structure equation:
+```
+Ωᵏₗ = dωᵏₗ + ωᵏₘ ∧ ωᵐₗ
+```
+Where Ωᵏₗ is the curvature 2-form.
