@@ -4,7 +4,6 @@ Differential geometry forms the mathematical foundation for modern geometric com
 - Coordinate frame construction
 - Metric tensor computation
 - Connection form calculation
-- Curvature verification
 
 ## 2. Geometric Setup
 ### 2.1 Cone Parameters
@@ -57,16 +56,6 @@ crd3 C2 = calc_C(phi_deg + d_phi);
 // Core connection computation
 crd3 G = (c2 / c1 / C2 - C1.reversed()) / ds;
 ```
-
-#### Mathematical Interpretation:
-This implements Cartan's structure equation in discrete form:
-```
-ω ≈ (FrameChange - Identity)/ds
-```
-Where:
-- `ω` is the connection 1-form
-- `FrameChange = c2/c1/C2` captures relative frame evolution
-- `ds` provides proper normalization
 
 ### 3.2 Metric Tensor Computation
 ```cpp
