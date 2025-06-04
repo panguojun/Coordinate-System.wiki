@@ -94,16 +94,7 @@ vec dA = A / harm_coord;
 double dA_dt = poisson_bracket(dA, dH);  // Time derivative
 ```
 
-## 6. Method Comparison
-
-| Feature            | Traditional Method          | phase_coord Approach        |
-|--------------------|-----------------------------|-----------------------------|
-| Poisson Bracket    | Manual derivatives          | `poisson_bracket(dF, dG)`   |
-| Connections        | Christoffel symbols         | `Gu = (C1/C2 - I)/ε`        |
-| Readability        | Low (index-heavy)           | High (geometric)            |
-| Dimension Support  | Arbitrary but cumbersome    | Automatic 2n-D support      |
-
-## 7. Summary
+## 6. Summary
 
 Key advantages of this approach:
 1. **Unifies physics and geometry** through coordinate operations
