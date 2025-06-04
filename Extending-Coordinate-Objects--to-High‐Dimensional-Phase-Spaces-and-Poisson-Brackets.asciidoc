@@ -97,8 +97,11 @@ double dA_dt = poisson_bracket(dA, dH);  // Time derivative
 ## 6. Summary
 
 Key advantages of this approach:
+
 1. **Unifies physics and geometry** through coordinate operations
+
 2. **Simplifies implementation** via operator overloading
+
 3. **Broad applicability** across classical/quantum systems
 
 The core idea is representing physics through **programmable geometric operations**, making advanced concepts more accessible for computational implementation.
