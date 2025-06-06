@@ -91,5 +91,5 @@ vec3 momentum(coord& frame, vec3 local_velocity) {
 - **Current Scope**: Valid for conservative systems (energy/momentum).
 - **Future Directions**:
   - Extend to non-Euclidean spaces (e.g., curved spacetime).
-  - Integrate with Lie group operations for rotational dynamics (see Section 4 of the paper).
+  - Integrate with Lie group operations for rotational dynamics.
   - Develop quantum-mechanical analogs using path integrals in intrinsic space.
