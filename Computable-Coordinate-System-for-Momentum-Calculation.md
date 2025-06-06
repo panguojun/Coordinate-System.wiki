@@ -1,41 +1,6 @@
 This guide introduces a novel momentum calculation method based on the *Computable Coordinate System(CCS)* framework proposed in the paper *On Computable Coordinate Systems*. It leverages coordinate system structures and algebraic operations to provide a geometrically intuitive approach for momentum analysis in physics systems.
 
-
-## 1. Core Concepts of Computable Coordinate System
-### 1.1 Coordinate System Structure (`coord`)
-A 3D coordinate system in CCS is defined by:
-- **Origin** (`o`): Represents translational transformation.
-- **Unit Basis Vectors** (`ux`, `uy`, `uz`): Define rotational orientation.
-- **Scaling Components** (`s`): Correlate with physical properties (e.g., mass in momentum calculations).
-
-**C++ Definition**:
-```cpp
-struct coord {
-  vec3 ux, uy, uz; // Unit basis vectors (rotation)
-  vec3 s;          // Scaling factors (e.g., mass-related)
-  vec3 o;          // Origin (translation)
-};
-```
-
-### 1.2 Key Operations
-#### 1.2.1 Multiplication (`*`)
-- **Vector Transformation**: Converts vectors between coordinate systems.
-  ```math
-  V_{\text{world}} = V_{\text{local}} * C \quad \text{(local to world)}
-  ```
-- **Composition**: Merges coordinate systems in hierarchical structures.
-  ```math
-  C_{\text{total}} = C_3 * C_2 * C_1
-  ```
-
-#### 1.2.2 Division (`/`)
-- **Projection**: Projects vectors from parent to local coordinate systems.
-  ```math
-  V_{\text{local}} = V_{\text{world}} / C \quad \text{(world to local)}
-  ```
-
-
-## 2. Momentum Formulation in CCS
+## 1. Momentum Formulation in CCS
 ### 2.1 Intrinsic Space and Momentum
 - **Local Coordinate System**: Each object has a local frame where scaling `s` is linked to mass `m` (e.g., `s = √m`).
 - **Intrinsic Velocity (`v'`)**: 
@@ -47,8 +12,8 @@ struct coord {
   p' = \sqrt{m} \cdot v' = m \cdot v = p \quad \text{(consistent with physical momentum)}
   ```
 
-### 2.2 Momentum Conservation via Coordinate Operations
-#### 2.2.1 Elastic Collision Example
+### 1.2 Momentum Conservation via Coordinate Operations
+#### 1.2.1 Elastic Collision Example
 **Setup**:
 - Object A: `m1 = 1`, `v1 = 2` (local frame: `C1`)
 - Object B: `m2 = 4`, `v2 = 0` (local frame: `C2`)
@@ -75,7 +40,7 @@ v1'_{\text{local}} = V_{\text{total}} / C1, \quad v2'_{\text{local}} = V_{\text{
 - Intrinsic space ensures `||v'||` maintains energy consistency (see Section 3 of the paper).
 
 
-## 3. Advantages Over Traditional Methods
+## 2. Advantages Over Traditional Methods
 | **Feature**               | **CCS Approach**                          | **Traditional Matrix/Tensor**       |
 |---------------------------|-------------------------------------------|-------------------------------------|
 | **Geometric Intuition**     | Directly models translation/rotation/scaling | Requires abstract tensor operations |
@@ -84,14 +49,14 @@ v1'_{\text{local}} = V_{\text{total}} / C1, \quad v2'_{\text{local}} = V_{\text{
 | **Hierarchical Systems**    | Native support for parent-child transforms | Complex chain rule for Jacobians     |
 
 
-## 4. Implementation Guide
-### 4.1 Basic Workflow
+## 3. Implementation Guide
+### 3.1 Basic Workflow
 1. **Define Local Frames**: Initialize `coord` objects for each physical entity with mass-scaled `s`.
 2. **Transform Vectors**: Use `*` and `/` to convert velocities between frames.
 3. **Compute Momentum**: Calculate `p = m * v` using intrinsic velocities in local frames.
 4. **Simulate Interactions**: Update coordinates during collisions/forces using algebraic operations.
 
-### 4.2 Example Code Snippet (C++)
+### 3.2 Example Code Snippet (C++)
 ```cpp
 #include <vector>
 using namespace std;
@@ -116,13 +81,13 @@ vec3 momentum(coord& frame, vec3 local_velocity) {
 ```
 
 
-## 5. Applications
+## 4. Applications
 - **Classical Mechanics**: Elastic/inelastic collisions, rigid body dynamics.
 - **Geometric Physics**: Riemannian manifold-based motion (e.g.,测地线运动).
 - **Computer Graphics**: Hierarchical character skeletons, physics simulations.
 
 
-## 6. Limitations and Future Work
+## 5. Limitations and Future Work
 - **Current Scope**: Valid for conservative systems (energy/momentum).
 - **Future Directions**:
   - Extend to non-Euclidean spaces (e.g., curved spacetime).
