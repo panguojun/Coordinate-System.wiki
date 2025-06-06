@@ -83,7 +83,7 @@ vec3 momentum(coord& frame, vec3 local_velocity) {
 
 ## 4. Applications
 - **Classical Mechanics**: Elastic/inelastic collisions, rigid body dynamics.
-- **Geometric Physics**: Riemannian manifold-based motion (e.g.,测地线运动).
+- **Geometric Physics**: Riemannian manifold-based motion.
 - **Computer Graphics**: Hierarchical character skeletons, physics simulations.
 
 
