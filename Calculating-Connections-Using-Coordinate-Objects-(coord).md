@@ -33,7 +33,7 @@ coord Gu = C1 / C2 - I; // I is the identity coordinate system
 ### **(1) Vector Transport**
 Transport a vector `V1` from coordinate system `C1` to `C2`:
 ```cpp
-vec3 V2 = V1 * (C1 / C2); // Equivalent to V1 * R12
+vec3 V2 = V1 * (C2 / C1);
 ```
 - **Geometric Interpretation**:  
   If `C1` and `C2` are local coordinate systems at neighboring points on a manifold, `V2` is the result of "parallel transporting" `V1`.
