@@ -23,6 +23,7 @@ The core idea of a connection is to describe transformations between neighboring
 ```cpp
 // Compute the gradient coordinate system between two neighboring coordinates C1 and C2
 coord Gu = C1 / C2 - I; // I is the identity coordinate system
+coord G_intrinsic = C2 / C1 / c2 - I / c1; // Intrinsic connection (embedded surfaces)
 ```
 - **Physical Interpretation**:  
   `Gu` is the linear approximation of the transformation from `C1` to `C2`, analogous to the connection coefficients `Γ^k_{ij}` in differential geometry.
