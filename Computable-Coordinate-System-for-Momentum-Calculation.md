@@ -1,4 +1,4 @@
-This guide introduces a novel momentum calculation method based on the *Computable Coordinate System(CCS)* framework proposed in the paper *On Computable Coordinate Systems*. It leverages coordinate system structures and algebraic operations to provide a geometrically intuitive approach for momentum analysis in physics systems.
+This guide introduces a novel momentum calculation method based on the *Computable Coordinate System(CCS)* framework. It leverages coordinate system structures and algebraic operations to provide a geometrically intuitive approach for momentum analysis in physics systems.
 
 ## 1. Momentum Formulation in CCS
 ### 2.1 Intrinsic Space and Momentum
